@@ -23,10 +23,10 @@ if (!B) {
     document.title = ({ signin: "Login", signup: "Sign up", reset: "New password", slip: "Application slip" }[h] || (/^step\d$/.test(h) ? STEPS[+h.slice(4) - 1] : h.charAt(0).toUpperCase() + h.slice(1))) + " – Connect Power"; window.scrollTo(0, 0)
   }
   var mb = document.getElementById("mb"), nv = document.getElementById("nv"); mb.addEventListener("click", function () { var o = nv.classList.toggle("open"); mb.setAttribute("aria-expanded", o) }); window.addEventListener("hashchange", function () { nv.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); route() }); route();
-  var T = new Date("2026-11-30T23:59:59+01:00").getTime();   // application deadline (30 November 2026, 11:59 PM WAT)
+  var T = new Date("2026-12-31T23:59:59+01:00").getTime();   // application deadline (31 December 2026, 11:59 PM WAT)
   function z(n) { return String(n).padStart(2, "0") }
   function tick() {
-    var l = T - Date.now(); if (l <= 0) { ["d", "h", "m", "s"].forEach(function (i) { document.getElementById(i).textContent = "00" }); document.getElementById("when").textContent = "Applications closed on 30 November 2026."; document.querySelector(".hero h1").textContent = "Applications have closed"; return }
+    var l = T - Date.now(); if (l <= 0) { ["d", "h", "m", "s"].forEach(function (i) { document.getElementById(i).textContent = "00" }); document.getElementById("when").textContent = "Applications closed on 31 December 2026."; document.querySelector(".hero h1").textContent = "Applications have closed"; return }
     var s = Math.floor(l / 1000); document.getElementById("d").textContent = z(Math.floor(s / 86400)); document.getElementById("h").textContent = z(Math.floor(s % 86400 / 3600)); document.getElementById("m").textContent = z(Math.floor(s % 3600 / 60)); document.getElementById("s").textContent = z(s % 60)
   }
   tick(); setInterval(tick, 1000);
